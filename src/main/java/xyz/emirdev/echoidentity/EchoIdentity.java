@@ -1,4 +1,4 @@
-package xyz.emirdev.emirnametags;
+package xyz.emirdev.echoidentity;
 
 import net.luckperms.api.LuckPerms;
 import org.bukkit.Bukkit;
@@ -7,13 +7,13 @@ import org.bukkit.plugin.java.JavaPlugin;
 import revxrsal.commands.Lamp;
 import revxrsal.commands.bukkit.BukkitLamp;
 import revxrsal.commands.bukkit.actor.BukkitCommandActor;
-import xyz.emirdev.emirnametags.commands.MainCommand;
-import xyz.emirdev.emirnametags.handlers.ConfigHandler;
-import xyz.emirdev.emirnametags.nametag.NametagManager;
-import xyz.emirdev.emirnametags.nametag.TextParser;
+import xyz.emirdev.echoidentity.commands.MainCommand;
+import xyz.emirdev.echoidentity.handlers.ConfigHandler;
+import xyz.emirdev.echoidentity.nametag.NametagManager;
+import xyz.emirdev.echoidentity.nametag.TextParser;
 
-public final class EmirNametags extends JavaPlugin {
-    private static EmirNametags instance;
+public final class EchoIdentity extends JavaPlugin {
+    private static EchoIdentity instance;
     private ConfigHandler config;
     private NametagManager nametagManager;
     private boolean papiEnabled;
@@ -21,7 +21,7 @@ public final class EmirNametags extends JavaPlugin {
     private LuckPerms luckPerms;
     private boolean skriptEnabled;
 
-    public static EmirNametags get() {
+    public static EchoIdentity get() {
         return instance;
     }
 

@@ -1,17 +1,17 @@
-package xyz.emirdev.emirnametags.handlers;
+package xyz.emirdev.echoidentity.handlers;
 
 import org.bukkit.Color;
 import org.bukkit.entity.Display;
 import org.simpleyaml.configuration.MemorySection;
 import org.simpleyaml.configuration.file.YamlFile;
-import xyz.emirdev.emirnametags.EmirNametags;
+import xyz.emirdev.echoidentity.EchoIdentity;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.*;
 
 public class ConfigHandler {
-    private static final File DATA_FILE = new File(EmirNametags.get().getDataFolder(), "config.yml");
+    private static final File DATA_FILE = new File(EchoIdentity.get().getDataFolder(), "config.yml");
 
     private YamlFile yamlFile;
 

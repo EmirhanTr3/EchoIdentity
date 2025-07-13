@@ -1,4 +1,4 @@
-package xyz.emirdev.emirnametags.nametag;
+package xyz.emirdev.echoidentity.nametag;
 
 import ch.njol.skript.lang.function.Function;
 import ch.njol.skript.lang.function.Functions;
@@ -13,7 +13,7 @@ import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import net.luckperms.api.model.user.User;
 import org.bukkit.entity.Player;
-import xyz.emirdev.emirnametags.EmirNametags;
+import xyz.emirdev.echoidentity.EchoIdentity;
 
 import java.time.Instant;
 import java.util.*;
@@ -29,7 +29,7 @@ public class TextParser {
         public CachedPlaceholder(String placeholder, String value) {
             this.value = value;
             this.cachedAt = Instant.now();
-            this.cacheTime = EmirNametags.get().getPluginConfig().getPlaceholderCacheTicks(placeholder);
+            this.cacheTime = EchoIdentity.get().getPluginConfig().getPlaceholderCacheTicks(placeholder);
         }
 
         public String getValue() {
@@ -92,8 +92,8 @@ public class TextParser {
                     return Tag.preProcessParsed(player.getName());
                 }
                 case "displayname" -> {
-                    if (EmirNametags.get().isLuckPermsEnabled()) {
-                        User user = EmirNametags.get().getLuckPerms().getPlayerAdapter(Player.class).getUser(player);
+                    if (EchoIdentity.get().isLuckPermsEnabled()) {
+                        User user = EchoIdentity.get().getLuckPerms().getPlayerAdapter(Player.class).getUser(player);
                         String prefix = Objects.requireNonNullElse(user.getCachedData().getMetaData().getPrefix(), "");
                         String suffix = Objects.requireNonNullElse(user.getCachedData().getMetaData().getSuffix(), "");
                         String displayName = prefix + player.getName() + suffix;
@@ -110,7 +110,7 @@ public class TextParser {
                     return Tag.preProcessParsed(player.getName());
                 }
                 default -> {
-                    if (!EmirNametags.get().isPapiEnabled())
+                    if (!EchoIdentity.get().isPapiEnabled())
                         return Tag.selfClosingInserting(Component.text(placeholder));
 
                     final String parsedPlaceholder = PlaceholderAPI.setPlaceholders(player, '%' + placeholder + '%');
@@ -138,7 +138,7 @@ public class TextParser {
                 strings.add(argumentQueue.pop().value());
             }
             String variable = String.join(":", strings);
-            if (!EmirNametags.get().isSkriptEnabled())
+            if (!EchoIdentity.get().isSkriptEnabled())
                 return Tag.selfClosingInserting(Component.text(variable));
 
             variable = variable
@@ -152,7 +152,7 @@ public class TextParser {
     public static TagResolver skriptFunctionTag(Player player) {
         return TagResolver.resolver(Set.of("skriptfunction", "skf"), (argumentQueue, context) -> {
             String functionName = argumentQueue.pop().value();
-            if (!EmirNametags.get().isSkriptEnabled())
+            if (!EchoIdentity.get().isSkriptEnabled())
                 return Tag.selfClosingInserting(Component.text(functionName));
 
             Function<?> function = Functions.getGlobalFunction(functionName);

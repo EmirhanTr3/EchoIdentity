@@ -1,4 +1,4 @@
-package xyz.emirdev.emirnametags.nametag;
+package xyz.emirdev.echoidentity.nametag;
 
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;

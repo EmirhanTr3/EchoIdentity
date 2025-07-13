@@ -1,4 +1,4 @@
-package xyz.emirdev.emirnametags.nametag;
+package xyz.emirdev.echoidentity.nametag;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -10,7 +10,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.purpurmc.purpur.event.entity.EntityTeleportHinderedEvent;
-import xyz.emirdev.emirnametags.EmirNametags;
+import xyz.emirdev.echoidentity.EchoIdentity;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -20,10 +20,10 @@ public class NametagManager implements Listener {
     private final Map<UUID, Nametag> nametags = new HashMap<>();
 
     public NametagManager() {
-        Bukkit.getScheduler().runTaskTimer(EmirNametags.get(), () -> nametags.values().forEach(Nametag::update), 0, EmirNametags.get().getPluginConfig().getNametagInterval());
+        Bukkit.getScheduler().runTaskTimer(EchoIdentity.get(), () -> nametags.values().forEach(Nametag::update), 0, EchoIdentity.get().getPluginConfig().getNametagInterval());
 
         // Remove all orphan nameplates
-        Bukkit.getScheduler().runTaskTimer(EmirNametags.get(), () -> Bukkit.getWorlds().forEach(world -> world.getEntities().forEach(entity -> {
+        Bukkit.getScheduler().runTaskTimer(EchoIdentity.get(), () -> Bukkit.getWorlds().forEach(world -> world.getEntities().forEach(entity -> {
             if (!(entity instanceof TextDisplay textDisplay)) return;
             if (!textDisplay.getPersistentDataContainer().has(Nametag.NAMETAG_KEY)) return;
             for (Nametag nametag : nametags.values()) {

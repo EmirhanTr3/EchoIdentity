@@ -5,11 +5,11 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>xyz.emirdev</groupId>
-  <artifactId>EmirNametags</artifactId>
+  <artifactId>EchoIdentity</artifactId>
   <version>1.0.2</version>
   <packaging>jar</packaging>
 
-  <name>EmirNametags</name>
+  <name>EchoIdentity</name>
 
   <properties>
     <java.version>21</java.version>

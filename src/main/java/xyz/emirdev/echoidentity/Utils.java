@@ -1,4 +1,4 @@
-package xyz.emirdev.emirnametags;
+package xyz.emirdev.echoidentity;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -8,7 +8,7 @@ import org.bukkit.command.CommandSender;
 
 public class Utils {
     public static Component getPrefix() {
-        return format("<gradient:#00eeaa:#00aaaa><bold>EmirNametags<reset> <dark_gray>» ");
+        return format("<gradient:#00eeaa:#00aaaa><bold>EchoIdentity<reset> <dark_gray>» ");
     }
 
     public static Component serialize(String string) {

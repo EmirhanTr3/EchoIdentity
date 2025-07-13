@@ -1,4 +1,4 @@
-package xyz.emirdev.emirnametags.nametag;
+package xyz.emirdev.echoidentity.nametag;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
@@ -14,17 +14,17 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Transformation;
 import org.joml.Vector3f;
-import xyz.emirdev.emirnametags.EmirNametags;
-import xyz.emirdev.emirnametags.handlers.ConfigHandler;
+import xyz.emirdev.echoidentity.EchoIdentity;
+import xyz.emirdev.echoidentity.handlers.ConfigHandler;
 
 import java.util.*;
 
 public class Nametag {
-    public static final NamespacedKey NAMETAG_KEY = new NamespacedKey(EmirNametags.get(), "nametag");
+    public static final NamespacedKey NAMETAG_KEY = new NamespacedKey(EchoIdentity.get(), "nametag");
 
     private TextDisplay textDisplay;
     private final Player player;
-    private final ConfigHandler config = EmirNametags.get().getPluginConfig();
+    private final ConfigHandler config = EchoIdentity.get().getPluginConfig();
 
     public Nametag(Player player) {
         this.player = player;
@@ -110,19 +110,19 @@ public class Nametag {
             textDisplay.setTextOpacity((byte) -1);
         }
 
-        if (!EmirNametags.get().getPluginConfig().canSeeSelfNametag()) {
+        if (!EchoIdentity.get().getPluginConfig().canSeeSelfNametag()) {
             if (player.canSee(textDisplay)) {
-                player.hideEntity(EmirNametags.get(), textDisplay);
+                player.hideEntity(EchoIdentity.get(), textDisplay);
             }
         } else if (!player.canSee(textDisplay)) {
-            player.showEntity(EmirNametags.get(), textDisplay);
+            player.showEntity(EchoIdentity.get(), textDisplay);
         }
 
         for (Player player : Bukkit.getOnlinePlayers()) {
             if (!player.canSee(this.player) && player.canSee(textDisplay)) {
-                player.hideEntity(EmirNametags.get(), textDisplay);
+                player.hideEntity(EchoIdentity.get(), textDisplay);
             } else if (player.canSee(this.player) && !player.canSee(textDisplay)) {
-                player.showEntity(EmirNametags.get(), textDisplay);
+                player.showEntity(EchoIdentity.get(), textDisplay);
             }
         }
 
