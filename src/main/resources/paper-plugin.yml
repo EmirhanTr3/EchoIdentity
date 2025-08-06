@@ -1,8 +1,8 @@
 name: EchoIdentity
-version: '1.0.2'
+version: "1.0.3"
 main: xyz.emirdev.echoidentity.EchoIdentity
-api-version: '1.21.4'
-authors: [ EmirhanTr3 ]
+api-version: "1.21.6"
+authors: [EmirhanTr3]
 loader: xyz.emirdev.echoidentity.EchoIdentityPluginLoader
 dependencies:
   server:

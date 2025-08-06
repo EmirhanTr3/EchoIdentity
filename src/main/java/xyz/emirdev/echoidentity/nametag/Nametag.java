@@ -31,12 +31,12 @@ public class Nametag {
     }
 
     private void createDisplayEntity() {
-        if (textDisplay != null && !textDisplay.isDead()) return;
+        if (textDisplay != null && !textDisplay.isDead())
+            return;
 
         Location location = player.getEyeLocation();
         location.setYaw(0);
         location.setPitch(0);
-
 
         textDisplay = (TextDisplay) player.getWorld().spawnEntity(
                 location,
@@ -57,16 +57,15 @@ public class Nametag {
                             new Vector3f(0, config.getNametagYOffset(), 0),
                             transformation.getLeftRotation(),
                             transformation.getScale(),
-                            transformation.getRightRotation()
-                    ));
-                }
-        );
+                            transformation.getRightRotation()));
+                });
 
         player.addPassenger(textDisplay);
     }
 
     public void remove() {
-        if (textDisplay == null || textDisplay.isDead()) return;
+        if (textDisplay == null || textDisplay.isDead())
+            return;
         textDisplay.remove();
     }
 
@@ -94,7 +93,8 @@ public class Nametag {
         }
 
         createDisplayEntity();
-        if (textDisplay == null || textDisplay.isDead()) return;
+        if (textDisplay == null || textDisplay.isDead())
+            return;
 
         if (!player.getPassengers().contains(textDisplay)) {
             player.addPassenger(textDisplay);
@@ -118,11 +118,14 @@ public class Nametag {
             player.showEntity(EchoIdentity.get(), textDisplay);
         }
 
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            if (!player.canSee(this.player) && player.canSee(textDisplay)) {
-                player.hideEntity(EchoIdentity.get(), textDisplay);
-            } else if (player.canSee(this.player) && !player.canSee(textDisplay)) {
-                player.showEntity(EchoIdentity.get(), textDisplay);
+        for (Player oPlayer : Bukkit.getOnlinePlayers()) {
+            if (oPlayer.getUniqueId().equals(player.getUniqueId()))
+                continue;
+
+            if (!oPlayer.canSee(this.player) && oPlayer.canSee(textDisplay)) {
+                oPlayer.hideEntity(EchoIdentity.get(), textDisplay);
+            } else if (oPlayer.canSee(this.player) && !oPlayer.canSee(textDisplay)) {
+                oPlayer.showEntity(EchoIdentity.get(), textDisplay);
             }
         }
 
@@ -135,8 +138,7 @@ public class Nametag {
                     transformation.getTranslation(),
                     transformation.getLeftRotation(),
                     scaleVector,
-                    transformation.getRightRotation()
-            ));
+                    transformation.getRightRotation()));
         }
 
     }
@@ -144,7 +146,7 @@ public class Nametag {
     public TextDisplay getEntity() {
         return textDisplay;
     }
-    
+
     private Component parseText() {
         List<String> strings = new ArrayList<>(config.getNametagText());
         String string = String.join("\n", strings);

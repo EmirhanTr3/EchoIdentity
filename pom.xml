@@ -6,7 +6,7 @@
 
   <groupId>xyz.emirdev</groupId>
   <artifactId>EchoIdentity</artifactId>
-  <version>1.0.2</version>
+  <version>1.0.3</version>
   <packaging>jar</packaging>
 
   <name>EchoIdentity</name>
@@ -64,7 +64,7 @@
     <dependency>
       <groupId>org.purpurmc.purpur</groupId>
       <artifactId>purpur-api</artifactId>
-      <version>1.21.4-R0.1-SNAPSHOT</version>
+      <version>1.21.6-R0.1-SNAPSHOT</version>
       <scope>provided</scope>
     </dependency>
     <dependency>
