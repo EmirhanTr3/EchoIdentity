@@ -1,0 +1,35 @@
+# The configuration for nametags.
+nametag:
+  # The amount of ticks to wait between nametag updates.
+  interval: 1
+  
+  # The text of nametag.
+  # Supports PlaceholderAPI, MiniMessage and Skript.
+  # Placeholders must be in format: <placeholder:player_name>, <papi:player_name> or <p:player_name>
+  # Skript variables can be accessed with <skript:variable> or <sk:variable>. Supports %uuid%, example: <skript:level::%uuid%>
+  # Skript functions can be executed for an output with <skriptfunction:functionname> or <skf:functionname>. The function will be ran with 1 parameter which is the player.
+  text:
+    - "<p:displayname>"
+
+  # The billboard of nametag.
+  # Valid values: FIXED, VERTICAL, HORIZONTAL, CENTER
+  billboard: VERTICAL
+  
+  # The background color of nametag as ARGB.
+  bgcolor: "40, 0, 0, 0"
+  
+  # The view range of nametag.
+  viewrange: 10
+  
+  # The Y offset of nametag.
+  offset-y: 0.28
+
+  # The Y offset for nametag while sneaking.
+  sneak-offset-y: 0.15
+  
+  # Whether the player can see their own nametag.
+  seeself: false
+
+# Set ticks of cache per placeholder.
+placeholder:
+  - "%example%": 100
